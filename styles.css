@@ -350,6 +350,13 @@ a:hover{color:var(--leaf)}
   font-weight:700;line-height:1.4;
 }
 
+/* ---------- Team ---------- */
+/* Headshots vary in shape, so team photos share one crop. Michelle's
+   portrait above keeps its own proportions on purpose. */
+.portrait--crop img{aspect-ratio:4/5;object-fit:cover;object-position:center 25%}
+.team .split + .split{margin-top:clamp(44px,6vw,80px)}
+.team h3{font-size:clamp(1.6rem,2.4vw,2rem);color:var(--leaf-deep);margin-bottom:.8rem}
+
 /* ---------- FAQ ---------- */
 .faq{max-width:860px;margin:0 auto}
 .faq details{background:var(--white);border-radius:var(--r);margin-bottom:13px;box-shadow:var(--shadow-sm);overflow:hidden}
