@@ -24,7 +24,7 @@ AGES = "birth to five"
 BUILDER = "WB3 Ventures LLC"
 SITE = "https://early-bloomers.com"
 
-# Team members shown on the About page, below "Three things I hold to".
+# Team members shown on the Meet The Team page, below "Three things I hold to".
 # One dict per person. Add another dict to add another person.
 # Photo goes in the Images folder. Replace every [bracketed] value.
 TEAM = [
@@ -50,7 +50,7 @@ NAV = [
     ("services.html", "Services"),
     ("milestones.html", "Milestones"),
     ("resources.html", "Resources"),
-    ("about.html", "About"),
+    ("about.html", "Meet the team"),
 ]
 
 SM = '<span class="stepmark" aria-hidden="true"><i></i><i></i><i></i></span>'
