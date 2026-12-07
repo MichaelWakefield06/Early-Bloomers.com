@@ -135,7 +135,7 @@ def shell(page, title, desc, body, og_image="Images/child-sitting-on-floor-with-
           <li><a href="services.html">Services</a></li>
           <li><a href="milestones.html">Milestones</a></li>
           <li><a href="resources.html">Resources</a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="about.html">Meet the team</a></li>
           <li><a href="contact.html">Refer a child</a></li>
         </ul>
       </div>
