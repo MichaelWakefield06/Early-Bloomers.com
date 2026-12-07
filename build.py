@@ -29,19 +29,18 @@ SITE = "https://early-bloomers.com"
 # Photo goes in the Images folder. Replace every [bracketed] value.
 TEAM = [
     {
-        "name": "[Full name]",
+        "name": "Katie",
         "title": "Early Interventionist",
-        "photo": "Images/[FirstLast].jpg",
-        "alt": "[Full name], Early Interventionist at Early Bloomers",
+        "photo": "Images/Katie.jpg",
+        "alt": "Katie, Early Interventionist at Early Bloomers",
         "bio": [
-            "[Paragraph 1: who they are and why they do this work.]",
-            "[Paragraph 2 (optional): what families can expect from working with them.]",
+            "Hey there! I&rsquo;m Katie and I am so excited to be part of the Early Bloomers team! I have a bachelor&rsquo;s degree in Psychology with a minor in Children&rsquo;s Advocacy Studies and a long background in early childhood education, early intervention, child protective services, and family support services. Throughout my career, I have had the opportunity to work with children and families in a variety of settings, and I have a passion for helping kiddos learn, grow, and reach their individual milestones. As a mom of three, I understand how important it is to create a nurturing and supportive environment where children feel safe, loved, and encouraged.",
+            "Outside of work, you will find me praising Jesus, hanging out with my husband and girls, homeschooling, DEFINITELY cheering on the Tennessee Vols, reading, and/or crocheting!",
+            "I am so happy to work for this amazing company and celebrate all the little accomplishments that make such a big difference in a child&rsquo;s life!",
         ],
         "creds": [
-            "[Degree, school, year]",
-            "[BabyNet and/or BHDD-OIDD provider status]",
-            "[Years in early intervention]",
-            "[Counties served]",
+            "Bachelor&rsquo;s degree in Psychology, minor in Children&rsquo;s Advocacy Studies",
+            "Background in early childhood education, early intervention, child protective services, and family support services",
         ],
     },
 ]
