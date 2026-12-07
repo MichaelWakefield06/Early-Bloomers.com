@@ -22,6 +22,29 @@ COUNTIES = "Greenville, Spartanburg, and Pickens counties, South Carolina"
 COUNTIES_SHORT = "Greenville, Spartanburg &amp; Pickens"
 AGES = "birth to five"
 BUILDER = "WB3 Ventures LLC"
+SITE = "https://early-bloomers.com"
+
+# Team members shown on the About page, below "Three things I hold to".
+# One dict per person. Add another dict to add another person.
+# Photo goes in the Images folder. Replace every [bracketed] value.
+TEAM = [
+    {
+        "name": "[Full name]",
+        "title": "Early Interventionist",
+        "photo": "Images/[FirstLast].jpg",
+        "alt": "[Full name], Early Interventionist at Early Bloomers",
+        "bio": [
+            "[Paragraph 1: who they are and why they do this work.]",
+            "[Paragraph 2 (optional): what families can expect from working with them.]",
+        ],
+        "creds": [
+            "[Degree, school, year]",
+            "[BabyNet and/or BHDD-OIDD provider status]",
+            "[Years in early intervention]",
+            "[Counties served]",
+        ],
+    },
+]
 
 NAV = [
     ("index.html", "Home"),
@@ -41,7 +64,7 @@ STAR = ('<svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" ari
         'focusable="false"><path d="M10 1l2.6 5.3 5.9.8-4.3 4.1 1 5.8L10 14.3 4.8 17l1-5.8L1.5 7.1l5.9-.8L10 1z"/></svg>')
 
 
-def shell(page, title, desc, body):
+def shell(page, title, desc, body, og_image="Images/child-sitting-on-floor-with-stuffed-animal.jpg"):
     links = ""
     for href, label in NAV:
         cur = ' aria-current="page"' if href == page else ""
@@ -60,8 +83,10 @@ def shell(page, title, desc, body):
 <meta property="og:site_name" content="Early Bloomers LLC">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="Images/Image1.jpg">
+<meta property="og:image" content="{SITE}/{og_image}">
+<meta property="og:url" content="{SITE}/{page}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}/{page}">
 <link rel="icon" href="Images/EBLogo1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,7 +166,8 @@ def shell(page, title, desc, body):
 '''
 
 
-def phero(eyebrow, h1, lede):
+def phero(eyebrow, h1, lede, stair=False):
+    tail = STAIR.format(mod="") if stair else ""
     return f'''<section class="phero">
   <div class="wrap">
     <p class="eyebrow">{SM}{eyebrow}</p>
@@ -149,7 +175,7 @@ def phero(eyebrow, h1, lede):
     <p class="lede">{lede}</p>
   </div>
 </section>
-{STAIR.format(mod="")}'''
+{tail}'''
 
 
 def slogan_band():
@@ -158,6 +184,43 @@ def slogan_band():
     <span class="stepmark" aria-hidden="true"><i></i><i></i><i></i></span>
     <p>{SLOGAN}</p>
   </div>
+</section>'''
+
+
+def team_section():
+    if not TEAM:
+        return ""
+    members = ""
+    for m in TEAM:
+        paras = "\n".join(f"            <p>{p}</p>" for p in m["bio"])
+        creds = "\n".join(f"          <li>{STAR}<span>{c}</span></li>" for c in m["creds"])
+        members += f'''
+    <div class="split rv">
+      <figure class="portrait portrait--crop">
+        <img src="{m["photo"]}"
+             alt="{m["alt"]}"
+             loading="lazy">
+        <figcaption>{m["name"]}, {m["title"]}</figcaption>
+      </figure>
+
+      <div>
+        <h3>{m["name"]}</h3>
+        <div class="story">
+{paras}
+        </div>
+        <ul class="creds">
+{creds}
+        </ul>
+      </div>
+    </div>
+'''
+    return f'''<section class="band band--leaf team" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="shead rv center">
+      <p class="eyebrow">{SM}The team</p>
+      <h2 id="team-h">Meet the team</h2>
+    </div>
+{members}  </div>
 </section>'''
 
 
@@ -181,8 +244,8 @@ home = f'''<section class="hero wrap">
     </div>
 
     <div class="hero__art">
-      <img src="Images/Image1.jpg" width="800" height="680" fetchpriority="high"
-           alt="A toddler sitting on a rug, focused on pushing a wooden toy train along a track">
+      <img src="Images/child-sitting-on-floor-with-stuffed-animal.jpg" width="800" height="680" fetchpriority="high"
+           alt="A young child sitting on the floor holding a stuffed animal">
       <div class="hero__badge">
         <b>No cost</b>
         <span>Children who meet BabyNet eligibility are served regardless of family income.</span>
@@ -223,8 +286,8 @@ home = f'''<section class="hero wrap">
 
     <div class="cards rv">
       <article class="card">
-        <img src="Images/Image2.avif" width="600" height="450"
-             alt="An adult and a young child sitting together on the floor during a play-based learning activity">
+        <img src="Images/child-playing-on-floor-with-word-puzzle.jpg" width="600" height="450"
+             alt="A young child sitting on the floor playing with a word puzzle">
         <div class="card__body">
           <h3>Early Intervention Sessions</h3>
           <p>Regular one-hour visits with you and your child, using play-based strategies built around what already holds their attention.</p>
@@ -238,8 +301,8 @@ home = f'''<section class="hero wrap">
       </article>
 
       <article class="card">
-        <img src="Images/Image3.png" width="600" height="450"
-             alt="A young child stacking colourful wooden blocks on a table">
+        <img src="Images/Baby_on_ground_with_plastic_easter_eggs.jpg" width="600" height="450"
+             alt="A baby on the floor reaching for colourful plastic Easter eggs">
         <div class="card__body">
           <h3>Developmental Assessments</h3>
           <p>A look at the whole child across six areas of development, so everyone can see what's moved and decide what comes next together.</p>
@@ -253,8 +316,8 @@ home = f'''<section class="hero wrap">
       </article>
 
       <article class="card">
-        <img src="Images/Image4.jpg" width="600" height="450"
-             alt="A caregiver holding a baby during a relaxed home visit">
+        <img src="Images/EarlyInterventionis_helping_child_walk_across_log.jpg" width="600" height="450"
+             alt="An early interventionist helping a young child balance while walking across a log outdoors">
         <div class="card__body">
           <h3>Service Coordination</h3>
           <p>One person who keeps the whole picture straight, links you to outside resources, and makes referrals so you're not holding the system together alone.</p>
@@ -305,7 +368,7 @@ home = f'''<section class="hero wrap">
 
 <section class="band">
   <div class="wrap">
-    <figure class="quote rv" style="max-width:900px;margin-inline:auto">
+    <figure class="quote rv" style="max-width:var(--story-measure);margin-inline:auto">
       <blockquote>
         &ldquo;I believe parents are the most important people in a child's development. My goal is to
         partner with families by providing practical strategies that fit naturally into their daily
@@ -340,8 +403,8 @@ services = phero(
     <h2 class="visually-hidden" id="svc-h">What we provide</h2>
     <div class="cards rv">
       <article class="card">
-        <img src="Images/Image2.avif" width="600" height="450"
-             alt="An adult and a young child sitting together on the floor during a play-based learning activity">
+        <img src="Images/child-playing-on-floor-with-word-puzzle.jpg" width="600" height="450"
+             alt="A young child sitting on the floor playing with a word puzzle">
         <div class="card__body">
           <h3>Early Intervention Sessions</h3>
           <p>A one-hour session with you and your child, using play-based strategies to help your child learn and grow. It's also your time to ask questions and learn how best to help.</p>
@@ -355,8 +418,8 @@ services = phero(
       </article>
 
       <article class="card">
-        <img src="Images/Image3.png" width="600" height="450"
-             alt="A young child stacking colourful wooden blocks on a table">
+        <img src="Images/Baby_on_ground_with_plastic_easter_eggs.jpg" width="600" height="450"
+             alt="A baby on the floor reaching for colourful plastic Easter eggs">
         <div class="card__body">
           <h3>Developmental Assessments</h3>
           <p>An assessment across six areas of development, so we see the whole child rather than one slice of them, and so progress is visible to everyone.</p>
@@ -370,8 +433,8 @@ services = phero(
       </article>
 
       <article class="card">
-        <img src="Images/Image4.jpg" width="600" height="450"
-             alt="A caregiver holding a baby during a relaxed home visit">
+        <img src="Images/EarlyInterventionis_helping_child_walk_across_log.jpg" width="600" height="450"
+             alt="An early interventionist helping a young child balance while walking across a log outdoors">
         <div class="card__body">
           <h3>Service Coordination</h3>
           <p>Linking your family to outside resources and making referrals for other services, so the pieces work together instead of landing on you to assemble.</p>
@@ -544,14 +607,14 @@ for i, (label, title, sub, items) in enumerate(BANDS, 1):
     tabs_html += (f'        <button class="ms__tab" type="button" role="tab" id="t-{i}" '
                   f'aria-controls="p-{i}" aria-selected="{sel}"{tabindex}>{label}</button>\n')
     lis = "\n".join(f'          <li><span class="ms__dot" aria-hidden="true"></span>{x}</li>' for x in items)
-    panels_html += f'''      <div class="ms__panel" role="tabpanel" id="p-{i}" aria-labelledby="t-{i}" tabindex="0"{hidden}>
+    panels_html += f'''      <div class="ms__panel" role="tabpanel" id="p-{i}" aria-labelledby="t-{i}"{hidden}>
         <h3>{title}</h3>
         <p class="ms__age">{label} &mdash; {sub}</p>
         <ul class="ms__list">
 {lis}
         </ul>
         <div class="ms__foot">
-          <a href="https://www.cdc.gov/act-early/milestones/index.html" target="_blank" rel="noopener">Full CDC checklist for this age<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a href="https://www.cdc.gov/act-early/milestones/index.html" target="_blank" rel="noopener">See the CDC&rsquo;s full milestone checklists<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
       </div>
 '''
@@ -694,38 +757,69 @@ resources = phero(
 about = phero(
     "About",
     f"Hi, I'm {OWNER}",
-    f"{OWNER_TITLE} at Early Bloomers LLC, serving families across {COUNTIES_SHORT} counties."
+    "Early Bloomers was born from a leap of faith and a deep passion for serving children and "
+    f"families. Here's how it started, and why I'm honored to walk alongside yours."
 ) + f'''
 <section class="band">
   <div class="wrap">
-    <div class="shead rv">
-      <p class="eyebrow">{SM}Why I started Early Bloomers</p>
-      <h2>Known, supported, and encouraged</h2>
+    <div class="split rv">
+      <figure class="portrait">
+        <img src="Images/MichelleWakefieldLopez.jpg"
+             alt="{OWNER}, {OWNER_TITLE} at Early Bloomers, pictured with her husband"
+             loading="lazy">
+        <figcaption>{OWNER}, {OWNER_TITLE}</figcaption>
+      </figure>
+
+      <div>
+        <p class="eyebrow">{SM}In my own words</p>
+        <h2>A leap of faith</h2>
+        <div class="story">
+          <p>
+            My name is {OWNER}, and I am the owner of Early Bloomers Early Intervention.
+            Early Bloomers was born from a leap of faith and a deep passion for serving children
+            and families. After more than 11 years as an Early Interventionist, I felt God calling
+            me to step out of the familiar and build something of my own: an organization rooted in
+            compassion, and the belief that every child deserves the opportunity to thrive.
+          </p>
+        </div>
+      </div>
     </div>
 
-    <div style="max-width:68ch">
-      <p class="lede rv" style="max-width:none">
-        I started Early Bloomers because I wanted to serve families in a more personal,
-        relationship-centered way. After years of working in early intervention, I felt called to
-        build a company where children and families are truly known, supported, and encouraged
-        every step of the way.
+    <div class="story story--full rv">
+      <p>
+        The journey wasn't without uncertainty. Starting a business came with countless unknowns,
+        but God faithfully opened doors every step of the way and continually reminded me that His
+        plans are greater than my own.
       </p>
-      <p class="lede rv" style="max-width:none">
-        I believe parents are the most important people in a child's development. My goal is to
-        partner with families by providing practical strategies that fit naturally into their daily
-        routines, celebrating every milestone along the way. I strive to build genuine
-        relationships, communicate openly, and create individualized plans that help each child
-        reach their fullest potential.
+      <p>
+        Soon after taking that leap, my husband and I received another incredible blessing: after
+        several years of infertility, we found out we were expecting our miracle baby. It became a
+        season of incredible new beginnings and constant reminders of God's faithfulness. As Early
+        Bloomers continued to take shape, so did my appreciation for His perfect timing.
       </p>
-
-      <ul class="creds rv">
-        <li>{STAR}<span>BabyNet Early Intervention Provider</span></li>
-        <li>{STAR}<span>South Carolina BHDD-OIDD Provider</span></li>
-        <li>{STAR}<span>Bachelor of Arts in Elementary Education, Bob Jones University, 2011</span></li>
-        <li>{STAR}<span>In early intervention since 2015, with over eleven years of experience</span></li>
-        <li>{STAR}<span>Serving {COUNTIES}</span></li>
-      </ul>
+      <p>
+        Today, Early Bloomers Early Intervention exists to partner with families, celebrate every
+        milestone, and empower children to reach their fullest potential. It is a privilege to walk
+        alongside families during some of the most important years of their children's lives, and I
+        look forward to helping little ones grow, learn, and thrive one step at a time.
+      </p>
     </div>
+
+    <figure class="quote rv" style="max-width:var(--story-measure);margin-inline:auto">
+      <blockquote>
+        &ldquo;More than just a business, it is the fulfillment of a calling and a testament to what
+        God can do when we choose faith over fear.&rdquo;
+      </blockquote>
+      <figcaption>{OWNER}, {OWNER_TITLE}</figcaption>
+    </figure>
+
+    <ul class="creds creds--wide rv">
+      <li>{STAR}<span>BabyNet Early Intervention Provider</span></li>
+      <li>{STAR}<span>South Carolina BHDD-OIDD Provider</span></li>
+      <li>{STAR}<span>Bachelor of Arts in Elementary Education, Bob Jones University, 2011</span></li>
+      <li>{STAR}<span>In early intervention since 2015, with over eleven years of experience</span></li>
+      <li>{STAR}<span>Serving {COUNTIES}</span></li>
+    </ul>
   </div>
 </section>
 
@@ -753,6 +847,8 @@ about = phero(
     </div>
   </div>
 </section>
+
+{team_section()}
 
 <section class="band">
   <div class="wrap">
@@ -817,6 +913,8 @@ contact = phero(
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <p class="form__req">Fields marked <span class="req">*</span> are required.</p>
 
         <fieldset>
           <legend>About you</legend>
@@ -953,6 +1051,15 @@ PAGES = [
      contact),
 ]
 
+OG = {"about.html": "Images/MichelleWakefieldLopez.jpg"}
+
+# Stop a half-finished team bio from going live by accident.
+_left = [v for m in TEAM for v in [m["name"], m["photo"], m["alt"], *m["bio"], *m["creds"]] if "[" in v]
+if _left:
+    print("WARNING: TEAM still has [bracketed] placeholders. Fill them in before you publish.")
+
 for name, title, desc, body in PAGES:
-    (OUT / name).write_text(shell(name, title, desc, body), encoding="utf-8")
+    (OUT / name).write_text(
+        shell(name, title, desc, body, OG.get(name, "Images/child-sitting-on-floor-with-stuffed-animal.jpg")),
+        encoding="utf-8")
     print("wrote", name)
