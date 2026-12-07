@@ -24,6 +24,28 @@ AGES = "birth to five"
 BUILDER = "WB3 Ventures LLC"
 SITE = "https://early-bloomers.com"
 
+# Team members shown on the About page, below "Three things I hold to".
+# One dict per person. Add another dict to add another person.
+# Photo goes in the Images folder. Replace every [bracketed] value.
+TEAM = [
+    {
+        "name": "[Full name]",
+        "title": "Early Interventionist",
+        "photo": "Images/[FirstLast].jpg",
+        "alt": "[Full name], Early Interventionist at Early Bloomers",
+        "bio": [
+            "[Paragraph 1: who they are and why they do this work.]",
+            "[Paragraph 2 (optional): what families can expect from working with them.]",
+        ],
+        "creds": [
+            "[Degree, school, year]",
+            "[BabyNet and/or BHDD-OIDD provider status]",
+            "[Years in early intervention]",
+            "[Counties served]",
+        ],
+    },
+]
+
 NAV = [
     ("index.html", "Home"),
     ("services.html", "Services"),
@@ -162,6 +184,43 @@ def slogan_band():
     <span class="stepmark" aria-hidden="true"><i></i><i></i><i></i></span>
     <p>{SLOGAN}</p>
   </div>
+</section>'''
+
+
+def team_section():
+    if not TEAM:
+        return ""
+    members = ""
+    for m in TEAM:
+        paras = "\n".join(f"            <p>{p}</p>" for p in m["bio"])
+        creds = "\n".join(f"          <li>{STAR}<span>{c}</span></li>" for c in m["creds"])
+        members += f'''
+    <div class="split rv">
+      <figure class="portrait portrait--crop">
+        <img src="{m["photo"]}"
+             alt="{m["alt"]}"
+             loading="lazy">
+        <figcaption>{m["name"]}, {m["title"]}</figcaption>
+      </figure>
+
+      <div>
+        <h3>{m["name"]}</h3>
+        <div class="story">
+{paras}
+        </div>
+        <ul class="creds">
+{creds}
+        </ul>
+      </div>
+    </div>
+'''
+    return f'''<section class="band band--leaf team" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="shead rv center">
+      <p class="eyebrow">{SM}The team</p>
+      <h2 id="team-h">Meet the team</h2>
+    </div>
+{members}  </div>
 </section>'''
 
 
@@ -789,6 +848,8 @@ about = phero(
   </div>
 </section>
 
+{team_section()}
+
 <section class="band">
   <div class="wrap">
     <div class="shead rv center">
@@ -991,6 +1052,11 @@ PAGES = [
 ]
 
 OG = {"about.html": "Images/MichelleWakefieldLopez.jpg"}
+
+# Stop a half-finished team bio from going live by accident.
+_left = [v for m in TEAM for v in [m["name"], m["photo"], m["alt"], *m["bio"], *m["creds"]] if "[" in v]
+if _left:
+    print("WARNING: TEAM still has [bracketed] placeholders. Fill them in before you publish.")
 
 for name, title, desc, body in PAGES:
     (OUT / name).write_text(
